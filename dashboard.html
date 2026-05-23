@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 百战程序员</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f8fafc; }
+
+    .header {
+      background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+      box-shadow: 0 1px 8px rgba(0,0,0,.08);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 24px; font-weight: 800; color: #1a56db; }
+    .logo span { color: #f59e0b; }
+    .nav a { margin-left: 20px; text-decoration: none; color: #555; font-size: 15px; font-weight: 500; }
+    .nav a:hover { color: #1a56db; }
+    .nav a.cta-btn { background: linear-gradient(135deg, #1a56db, #3b82f6); color: #fff !important; padding: 8px 20px; border-radius: 8px; }
+    .nav .logout { color: #ef4444 !important; }
+
+    .dashboard {
+      max-width: 800px; margin: 60px auto; padding: 0 24px;
+    }
+    .card {
+      background: #fff; border-radius: 16px; padding: 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06); margin-bottom: 24px;
+    }
+    .welcome { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .welcome span { color: #1a56db; }
+    .info { color: #6b7280; font-size: 15px; }
+    .info p { margin-top: 8px; }
+    .btn {
+      display: inline-block; padding: 12px 28px; border-radius: 10px;
+      font-size: 15px; font-weight: 600; text-decoration: none; transition: all .3s;
+    }
+    .btn-primary { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,.4); }
+    .btn-danger { background: #ef4444; color: #fff; margin-left: 12px; }
+    .btn-danger:hover { background: #dc2626; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">百战<span>程序员</span></div>
+      <div class="nav">
+        <a href="/index.html">首页</a>
+        <a href="javascript:void(0)" onclick="logout()" class="logout">退出登录</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <div class="card">
+      <div class="welcome">你好, <span id="username"></span> 👋</div>
+      <div class="info">
+        <p>欢迎进入你的个人中心</p>
+        <p>注册时间：<span id="reg-date"></span></p>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <h3 style="margin-bottom:16px">🎓 开始学习</h3>
+      <p style="color:#6b7280;margin-bottom:20px">查看课程进度，继续你的学习之旅</p>
+      <a href="/index.html#courses" class="btn btn-primary">查看课程</a>
+      <a href="javascript:void(0)" onclick="logout()" class="btn btn-danger">退出登录</a>
+    </div>
+  </div>
+
+  <script src="auth/auth.js"></script>
+  <script>
+    requireAuth();
+    const user = getCurrentUser();
+    document.getElementById('username').textContent = user;
+
+    const users = getUsers();
+    const info = users[user];
+    if (info && info.created) {
+      const d = new Date(info.created);
+      document.getElementById('reg-date').textContent = d.toLocaleString('zh-CN');
+    }
+  </script>
+</body>
+</html>
