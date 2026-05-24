@@ -64,12 +64,17 @@
 
       btn.disabled = true;
       btn.textContent = '注册中...';
-
-      const res = await register(username, password);
-      msg.textContent = res.msg;
-      msg.className = res.ok ? 'msg success' : 'msg error';
-      btn.disabled = false;
-      btn.textContent = '注 册';
+      try {
+        const res = await register(username, password);
+        msg.textContent = res.msg;
+        msg.className = res.ok ? 'msg success' : 'msg error';
+      } catch (e) {
+        msg.textContent = '注册失败，请重试';
+        msg.className = 'msg error';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '注 册';
+      }
     });
   </script>
 </body>

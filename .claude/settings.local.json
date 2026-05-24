@@ -1,7 +1,24 @@
 {
   "permissions": {
     "allow": [
-      "Bash(start *)"
+      "Bash(start *)",
+      "mcp__plugin_superpowers-chrome_chrome__use_browser",
+      "Bash(python -m http.server 8000)",
+      "Bash(node *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git diff-tree *)",
+      "Skill(office-hours)",
+      "PowerShell(Start-Process \"https://www.youtube.com/watch?v=Th8JoIan4dg\"; Start-Process \"https://www.youtube.com/watch?v=rWUWfj_PqmM\"; Start-Process \"https://www.youtube.com/watch?v=rP7bpYsfa6Q\")",
+      "Skill(design-consultation)",
+      "Bash(npm install *)",
+      "Bash(codegraph install *)",
+      "Bash(codegraph status *)",
+      "Bash(codegraph --version)",
+      "Bash(ls *)",
+      "Bash(Get-ChildItem -Recurse -Name E:\\\\claude-study)",
+      "Bash(Select-Object -First 100)",
+      "Bash(git -C /E/claude-study show baizhan.html)"
     ]
   }
 }
